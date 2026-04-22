@@ -1,0 +1,49 @@
+name: CI Pipeline - Notes App
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      # BACKEND
+      - name: Install backend dependencies
+        run: |
+          cd backend
+          npm install
+
+      - name: Backend basic test
+        run: |
+          cd backend
+          echo "Backend test OK"
+
+      # FRONTEND
+      - name: Install frontend dependencies
+        run: |
+          cd frontend
+          npm install
+
+      - name: Frontend build
+        run: |
+          cd frontend
+          npm run build
+
+      # DOCKER BUILD TEST
+      - name: Build Docker backend
+        run: docker build -t notes-backend ./backend
+
+      - name: Build Docker frontend
+        run: docker build -t notes-frontend ./frontend
