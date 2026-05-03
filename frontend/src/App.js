@@ -6,14 +6,14 @@ function App() {
   const [notes, setNotes] = useState([]);
 
   const fetchNotes = async () => {
-    const res = await axios.get("http://localhost:5000/notes");
+    const res = await axios.get("http://192.168.49.2:30287/notes");
     setNotes(res.data);
   };
 
   const addNote = async () => {
     if (text.trim() === "") return;
 
-    await axios.post("http://localhost:5000/notes", {
+    await axios.post("http://192.168.49.2:30287/notes", {
       text: text
     });
 
@@ -22,7 +22,7 @@ function App() {
   };
 
   const deleteNote = async (id) => {
-    await axios.delete(`http://localhost:5000/notes/${id}`);
+    await axios.delete(`http://192.168.49.2:30287/notes/${id}`);
     fetchNotes();
   };
 
